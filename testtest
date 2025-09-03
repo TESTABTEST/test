@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Moseholm – Strategy Deck • v4 (Kerne + Ring, robust)</title>
+<style>
+  :root{
+    --navy:#0a1b4d; --ink:#0a0f1a; --muted:#56627a; --line:#e7ecf2; --bg:#ffffff;
+    --soft:#f8fafc; --shadow:0 12px 40px rgba(2,6,23,.08);
+    --pro:#16a34a; --con:#d97706; --tent:#64748b;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0; font-family:Inter, ui-sans-serif, system-ui, Segoe UI, Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg)}
+  .wrap{max-width:1160px; margin:44px auto; padding:0 22px}
+  h1{margin:0 0 6px; font-weight:800; font-size:clamp(26px,3.2vw,36px); color:var(--navy)}
+  .lead{margin:0 0 14px; color:var(--muted)}
+  .hr{height:1px; background:var(--line); margin:16px 0 22px}
+
+  /* Tabs (CSS‑only) */
+  .nav{display:flex; gap:8px; margin:10px 0 16px; flex-wrap:wrap}
+  .nav input{position:absolute; opacity:0; pointer-events:none}
+  .tab{border:1px solid var(--line); background:#fff; padding:10px 14px; border-radius:10px; cursor:pointer; color:#1f2937}
+  #tab1:checked + label, #tab2:checked + label, #tab3:checked + label{background:#f3f6fb; border-color:#cbd5e1; font-weight:600}
+
+  /* Helper blocks */
+  .note{font-size:12px; color:#475569; background:#f8fafc; border:1px solid var(--line); padding:8px 10px; border-radius:10px}
+  .tag{border:1px solid var(--line); border-radius:999px; padding:4px 8px; font-size:11px; color:#374151; background:#f8fafc}
+  .pro{background:#ecfdf5; border-color:#a7f3d0; color:#065f46}
+  .con{background:#fff7ed; border-color:#fed7aa; color:#9a3412}
+  .tent{background:#f1f5f9; border-color:#e2e8f0; color:#334155}
+
+  /* Cards & layout */
+  .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+  .card{border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:var(--shadow); padding:16px}
+  .card h3{margin:0 0 6px; font-size:18px; color:var(--navy)}
+  .sub{margin:0 0 8px; color:#334155; font-size:13px}
+  .row{display:flex; flex-wrap:wrap; gap:10px}
+
+  /* Core + ring layout */
+  .core-wrap{display:grid; grid-template-columns:repeat(12,1fr); gap:16px; align-items:stretch}
+  .core{grid-column:5 / span 4; display:grid; gap:16px}
+  .ring{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+  .ring .item{grid-column:span 3}
+  @media (max-width:1024px){.core{grid-column:4 / span 6}.ring .item{grid-column:span 6}}
+  @media (max-width:640px){.core{grid-column:1 / span 12}.ring .item{grid-column:span 12}}
+
+  /* Strategy matrix */
+  .matrix{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .box{border:1px dashed #d6dae3; background:#fafbfe; border-radius:12px; padding:14px}
+  .box h4{margin:0 0 6px 0; color:var(--navy)}
+  .box ul{margin:8px 0 0 18px}
+
+  /* Sections visibility */
+  .slides .section{display:none}
+  #tab1:checked ~ .slides #s1{display:block}
+  #tab2:checked ~ .slides #s2{display:block}
+  #tab3:checked ~ .slides #s3{display:block}
+
+  /* Simple inline icons */
+  .ico{display:inline-flex; align-items:center; gap:8px}
+  .ico svg{width:18px; height:18px}
+  .ico svg path, .ico svg circle, .ico svg ellipse{stroke:var(--navy); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Moseholm – Strategiske overvejelser</h1>
+        <p class="lead">Model 2: <strong>Kerneaktiver</strong> i centrum + <strong>værdiskabere</strong> som ring rundt om. Robust kode (ingen JS‑afhængighed, ikoner inline).</p>
+      </div>
+    </header>
+
+    <!-- CSS‑only tabs -->
+    <div class="deck">
+      <div class="nav">
+        <input type="radio" id="tab1" name="tab" checked>
+        <label for="tab1" class="tab">Slide 1 – Kerne + Ring</label>
+        <input type="radio" id="tab2" name="tab">
+        <label for="tab2" class="tab">Slide 2 – Strategiske veje</label>
+        <input type="radio" id="tab3" name="tab">
+        <label for="tab3" class="tab">Slide 3 – Anbefaling</label>
+      </div>
+
+      <div class="slides">
+        <!-- SLIDE 1: Core + Ring -->
+        <section id="s1" class="section">
+          <div class="note">Definitioner: <strong>Kernen</strong> = uomgængelige aktiver (uden dem, intet museum). <strong>Værdiskabere</strong> = elementer der øger legitimitet, indtægt og rækkevidde. <strong>Foreløbig</strong> = ikke bekræftet.</div>
+
+          <div class="core-wrap" style="margin-top:14px">
+            <!-- Core in the middle -->
+            <div class="core">
+              <div class="card">
+                <h3 class="ico">
+                  <svg viewBox="0 0 24 24"><path d="M7 20h10M9 16h6M10 16V9a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v7M12 5v2"/></svg>
+                  Skulptursamling
+                </h3>
+                <p class="sub">Hård værdi: <strong>≈ 50 mio. DKK</strong></p>
+                <p class="sub">Kerne for legitimitet og udstilling. Andel kan udlånes/sælges taktisk.</p>
+              </div>
+              <div class="card">
+                <h3 class="ico">
+                  <svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13M9 10h2m2 0h2m-6 4h2m2 0h2"/></svg>
+                  Ejendom & Have
+                </h3>
+                <p class="sub">Hård værdi: <strong>≈ 10 mio. DKK</strong></p>
+                <p class="sub">Rammen for oplevelsen. Enten salg til fond eller 30‑årig markedsleje.</p>
+              </div>
+            </div>
+
+            <!-- Ring around -->
+            <div class="ring" aria-label="Værdiskabere">
+              <div class="card item">
+                <h3 class="ico">
+                  <svg viewBox="0 0 24 24"><path d="M12 5v6m0 0l-4 4m4-4l4 4M6 19h12"/></svg>
+                  Brand & fortælling
+                </h3>
+                <p class="sub">Anerkendt navn, presse, goodwill. Driver støtte og publikum.</p>
+              </div>
+              <div class="card item">
+                <h3 class="ico">
+                  <svg viewBox="0 0 24 24"><path d="M12 5v6m0 0l-4 4m4-4l4 4M6 19h12"/></svg>
+                  Institution i drift
+                </h3>
+                <p class="sub">Bevis for, at modellen virker (publikum/salg). Sænker risiko for fonde.</p>
+              </div>
+              <div class="card item">
+                <h3 class="ico">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 10.5a3.5 3.5 0 1 0 0 3"/></svg>
+                  Ophavsret
+                </h3>
+                <p class="sub">70 år – kontrol af gengivelser. Potentielle indtægter (publikation/digital).</p>
+              </div>
+              <div class="card item">
+                <h3 class="ico">
+                  <svg viewBox="0 0 24 24"><path d="M16 14a4 4 0 0 1 4 4v1M4 19v-1a4 4 0 0 1 4-4m8-5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm-8 0a3 3 0 0 1-.3 1.3"/></svg>
+                  Jesper & Annette
+                </h3>
+                <p class="sub">Kompetenceværdi (FT): <strong>≈ 2 mio. DKK/år</strong>. Aktuelt ~25% indsats; kan skaleres.</p>
+              </div>
+              <div class="card item">
+                <h3 class="ico">
+                  <svg viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v7c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/></svg>
+                  Kapital & støtte <span class="tag tent">foreløbig</span>
+                </h3>
+                <p class="sub">Kan fungere som løftestang (fond/kommune), afhænger af model & ledelse.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 2: Strategy -->
+        <section id="s2" class="section">
+          <div class="note">Hver mulighed: først <strong>betydning</strong>, derefter <strong>fordele/ulemper</strong>. Læses uafhængigt.</div>
+          <div class="grid" style="margin-top:12px">
+            <div class="card" style="grid-column:span 6">
+              <h3>Option 1 — Fond ejer alt</h3>
+              <p class="sub"><strong>Betydning:</strong> Fond ejer ejendom + kernesamling. Startkapital bruges på drift/udvikling. Familie i bestyrelse; operative roller aflønnes.</p>
+              <div class="row">
+                <span class="tag pro">Pro: høj legitimitet</span>
+                <span class="tag pro">Pro: enkel aftalestruktur</span>
+                <span class="tag con">Con: familien uden ejerskab</span>
+                <span class="tag con">Con: mindre fleksibilitet</span>
+              </div>
+            </div>
+            <div class="card" style="grid-column:span 6">
+              <h3>Option 2 — Delt model <strong>(anbefaling)</strong></h3>
+              <p class="sub"><strong>Betydning:</strong> Familien ejer ejendommen (30‑årig markedsleje). Fond ejer kernesamlingen. Rest doneres/udlånes gradvist efter mål.</p>
+              <div class="row">
+                <span class="tag pro">Pro: balance & legitimitet</span>
+                <span class="tag pro">Pro: stabil lejeindtægt</span>
+                <span class="tag con">Con: flere aftaler at styre</span>
+                <span class="tag con">Con: kræver klar kommunikation</span>
+              </div>
+            </div>
+            <div class="card" style="grid-column:span 6">
+              <h3>Option 3 — Trinvis donation</h3>
+              <p class="sub"><strong>Betydning:</strong> Donér 50–80% nu; resten når drift/fundraising når aftalte mål.</p>
+              <div class="row">
+                <span class="tag pro">Pro: risikodeling</span>
+                <span class="tag pro">Pro: stærke incitamenter</span>
+                <span class="tag con">Con: svagere start‑legitimitet</span>
+              </div>
+            </div>
+            <div class="card" style="grid-column:span 6">
+              <h3>Option 4 — Varigt udlån</h3>
+              <p class="sub"><strong>Betydning:</strong> Familien ejer værkerne; fonden får uigenkaldelig brugsret til formidling/udlån.</p>
+              <div class="row">
+                <span class="tag pro">Pro: høj fleksibilitet</span>
+                <span class="tag con">Con: nogle fonde ønsker ejerskab</span>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin:18px 0 8px; color:var(--navy)">Beslutningsmatrix</h3>
+          <div class="matrix">
+            <div class="box"><h4>Ejendom: Sælg × Samling: Donér</h4><ul><li>Høj legitimitet</li><li>Familien uden ejendomsejerskab</li></ul></div>
+            <div class="box"><h4>Ejendom: Behold (leje) × Samling: Donér</h4><ul><li>Balance: familieejet ejendom + fonds‑samling</li><li>Kræver klare aftaler</li></ul></div>
+            <div class="box"><h4>Ejendom: Sælg × Samling: Udlån</h4><ul><li>Råderet uden ejerskab</li><li>Mindre attraktivt for visse fonde</li></ul></div>
+            <div class="box"><h4>Ejendom: Behold (leje) × Samling: Udlån</h4><ul><li>Maksimal fleksibilitet</li><li>Stærk fortælling nødvendig</li></ul></div>
+          </div>
+        </section>
+
+        <!-- SLIDE 3: Recommendation -->
+        <section id="s3" class="section">
+          <div class="card" style="grid-column:span 12">
+            <div class="row"><span class="tag">Anbefaling</span><span class="tag">Læsbar uden forklaring</span></div>
+            <h3 style="margin-top:10px">Baseline: Option 2 — Delt model</h3>
+            <ul class="sub" style="margin:0 0 0 18px; line-height:1.6">
+              <li><strong>Bevar ejendommen</strong> (30‑årig markedsleje) → stabilt familie‑anker og indtægt.</li>
+              <li><strong>Donér kernesamlingen</strong> til fonden → høj legitimitet, lettere fundraising.</li>
+              <li><strong>Trinvis donation/udlån</strong> af resten mod klare mål (besøg, drift, fundraising).</li>
+              <li><strong>Roller & aflønning</strong> på markedsvilkår; habilitetsklausuler for transparens.</li>
+              <li><strong>Kapital & kommune</strong> kommunikeres som <em>foreløbige</em> (ikke sikret) tilsagn.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
